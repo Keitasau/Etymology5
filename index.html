@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>語源で増やす英単語 Shark Coach 第5分冊</title>
+<style>
+:root{--blue:#0f6fae;--sky:#e8f7ff;--deep:#083b66;--card:#ffffff;--line:#cfe9f7;--accent:#27b7e8;--mint:#dff8ef;--sand:#fff8ea}
+*{box-sizing:border-box} body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",Arial,sans-serif;background:linear-gradient(180deg,#eaf8ff,#f8fcff);color:#17324d}
+header{background:linear-gradient(135deg,var(--blue),#39bde8);color:#fff;padding:20px} header h1{margin:0;font-size:1.5rem} header p{margin:6px 0 0;font-size:.92rem}
+.container{max-width:1240px;margin:auto;padding:16px}.nav,.subnav,.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{border:0;border-radius:999px;padding:10px 14px;background:#dff4ff;color:#084c78;font-weight:700;cursor:pointer} button.active,button:hover{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:290px 1fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 20px rgba(13,87,130,.08)}
+.roots button{display:block;width:100%;margin:6px 0;text-align:left;border-radius:14px}.shark{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #bdeeff;border-radius:22px;padding:14px;margin-bottom:14px}.shark .face{font-size:2.8rem;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-4px)}} .word-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.word{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fbfeff}
+.badge{display:inline-block;background:#e5f7ff;color:#0b6fa6;border-radius:999px;padding:3px 8px;font-size:.75rem;font-weight:700}.coremap{text-align:center;border:2px dashed #a9dff5;border-radius:20px;padding:16px;background:#f5fcff;margin:12px 0}
+.center{font-size:1.45rem;font-weight:800;color:var(--blue)}.flow{font-size:.92rem;line-height:1.85}.illus-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.illus{border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff,#f2fbff);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.illus .big{font-size:3.3rem;line-height:1.1}.illus .label{font-weight:800;color:var(--blue);margin-top:8px}
+.flash{min-height:280px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:transform .2s ease}.flash:hover{transform:translateY(-2px)}.flash .front{font-size:2.45rem;font-weight:900;color:var(--deep)}.flash .back{text-align:left;line-height:1.85;max-width:760px}
+.options{display:grid;gap:10px;margin-top:14px}.option{border-radius:14px;background:#eef9ff;text-align:left}.correct{background:#d8ffe8!important;color:#075d2c!important}.wrong{background:#ffe1e1!important;color:#821818!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#f2fbff;border-radius:16px;padding:14px;text-align:center}.stat b{font-size:1.6rem;color:var(--blue)}
+.small{font-size:.85rem;color:#49677e}.note{background:var(--sand);border:1px solid #f4dfb4;border-radius:16px;padding:12px}.quizbox{background:#f7fcff;border:1px solid var(--line);border-radius:18px;padding:16px}.confetti{animation:pop .4s}@keyframes pop{50%{transform:scale(1.03)}}
+input[type="text"]{border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-width:220px}.progressbar{height:12px;background:#eaf6fc;border-radius:999px;overflow:hidden}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,#27b7e8,#0f6fae)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header h1{font-size:1.2rem}.flash .front{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>🦈 語源で増やす英単語 Shark Coach 第5分冊</h1>
+<p>No.91〜100 完成版｜語形成・未知語推測編</p>
+</header>
+<div class="container">
+<div class="shark"><div class="face">🦈</div><div><b id="coachTitle">サメ先生</b><div id="coachMsg">第5分冊は語形成の総整理だよ。接頭辞・接尾辞の向きが見えれば未知語推測がかなり強くなる！</div></div></div>
+<div class="nav">
+<button onclick="setMode('map', this)" class="active">語源マップ</button>
+<button onclick="setMode('flash', this)">フラッシュカード</button>
+<button onclick="setMode('quiz', this)">復習テスト</button>
+<button onclick="setMode('review', this)">復習管理</button>
+<button onclick="setMode('progress', this)">進捗</button>
+</div>
+<div class="grid">
+<aside class="card roots">
+<h3>語源リスト</h3>
+<div class="toolbar"><input id="rootSearch" type="text" placeholder="語根・単語を検索" oninput="renderRootButtons()"></div>
+<div id="rootButtons"></div>
+</aside>
+<main class="card" id="app"></main>
+</div>
+</div>
+<script>
+const roots=[
+{no:91,root:'pre / post / pro',core:'前・後・前方へ',icon:'⏩',grasp:'pre は時間・順序として前、post は後、pro は前方へ・支持して・代わりにの感覚をもつ。predict, postpone, promote を並べると方向の違いが見えやすい。',words:[
+{word:'predict',level:'B1',meaning:'予測する',example:'Experts predict heavy rain.',ja:'専門家たちは大雨を予測している。',memo:'pre-「前もって」＋ dict「言う」→「起こる前に言う」。'},
+{word:'preview',level:'B1',meaning:'下見；試写する',example:'We watched a preview of the film.',ja:'私たちはその映画の試写を見た。',memo:'pre-「前に」＋ view「見る」→「本番前に見る」。'},
+{word:'postpone',level:'B1',meaning:'延期する',example:'They decided to postpone the meeting.',ja:'彼らは会議を延期することにした。',memo:'post-「後に」＋ pone「置く」→「後ろに置く」。'},
+{word:'proceed',level:'B1',meaning:'進む、続ける',example:'Please proceed to the next room.',ja:'次の部屋へ進んでください。',memo:'pro-「前へ」＋ ceed「進む」。'},
+{word:'protect',level:'B1',meaning:'守る',example:'Laws protect children.',ja:'法律は子どもを守る。',memo:'pro-「前に」＋ tect「覆う・守る」→「前に立って守る」。'},
+{word:'prehistoric',level:'B2',meaning:'先史時代の',example:'They found prehistoric tools.',ja:'彼らは先史時代の道具を見つけた。',memo:'pre-「前」＋ historic。'},
+{word:'postwar',level:'B2',meaning:'戦後の',example:'The city changed in the postwar years.',ja:'その都市は戦後に変化した。',memo:'post-「後」＋ war。'},
+{word:'promote',level:'B2',meaning:'促進する、昇進させる',example:'The campaign promotes healthy eating.',ja:'その運動は健康的な食生活を促進する。',memo:'pro-「前へ」＋ mot「動かす」→「前へ押し進める」。'},
+{word:'propose',level:'B2',meaning:'提案する',example:'She proposed a new plan.',ja:'彼女は新しい案を提案した。',memo:'pro-「前へ」＋ pose「置く」→「人前に置く」。'},
+{word:'postgraduate',level:'C1+',meaning:'大学院生；大学院の',example:'He is a postgraduate student.',ja:'彼は大学院生である。',memo:'post-「後」＋ graduate。'},
+{word:'proactive',level:'発展',meaning:'先を見越して行動する',example:'We need a proactive response.',ja:'私たちには先手を打つ対応が必要だ。',memo:'pro-「前に」＋ active。'},
+{word:'postscript',level:'発展',meaning:'追伸',example:'He added a short postscript.',ja:'彼は短い追伸を加えた。',memo:'post-「後に」＋ script。'},
+{word:'precondition',level:'発展',meaning:'前提条件',example:'Trust is a precondition for dialogue.',ja:'信頼は対話の前提条件である。',memo:'pre-「前」＋ condition。'}]},
+{no:92,root:'sub / super',core:'下と上、下位と上位',icon:'⬇️⬆️',grasp:'sub は下・下位・代わり、super は上・超えて・上位の感覚をもつ。submarine と supervise, subordinate と superiority を比べると働きの違いが見えやすい。',words:[
+{word:'submarine',level:'B1',meaning:'潜水艦',example:'The museum displays a submarine.',ja:'その博物館は潜水艦を展示している。',memo:'sub-「下に」＋ marine「海の」。'},
+{word:'subway',level:'B1',meaning:'地下鉄',example:'We took the subway downtown.',ja:'私たちは地下鉄で中心街へ行った。',memo:'sub-「下に」＋ way。'},
+{word:'superpower',level:'B1',meaning:'超大国',example:'The country became a superpower.',ja:'その国は超大国になった。',memo:'super-「上に・超えて」＋ power。'},
+{word:'subconscious',level:'B2',meaning:'潜在意識の；潜在意識',example:'The image stayed in his subconscious mind.',ja:'そのイメージは彼の潜在意識に残った。',memo:'sub-「下に」＋ conscious。'},
+{word:'subordinate',level:'B2',meaning:'従属した；部下',example:'The role is subordinate to the main goal.',ja:'その役割は主目標に従属している。',memo:'sub-「下位に」＋ ordinate。'},
+{word:'supervise',level:'B2',meaning:'監督する',example:'She supervises the research team.',ja:'彼女はその研究チームを監督している。',memo:'super-「上から」＋ vise「見る」。'},
+{word:'supernatural',level:'B2',meaning:'超自然的な',example:'The story includes supernatural events.',ja:'その物語には超自然的な出来事が含まれる。',memo:'super-「超えて」＋ natural。'},
+{word:'superficial',level:'B2',meaning:'表面的な',example:'His understanding was superficial.',ja:'彼の理解は表面的だった。',memo:'super-「上に」＋ facies 系「面」。'},
+{word:'superiority',level:'B2',meaning:'優越',example:'The team showed clear superiority.',ja:'そのチームは明らかな優位を示した。',memo:'super-「上位に」＋ -ity。'},
+{word:'substitute',level:'C1+',meaning:'代用品；代わりに使う',example:'Butter can be substituted with oil.',ja:'バターは油で代用できる。',memo:'sub-「代わりに」＋ stitute「置く」。'},
+{word:'subculture',level:'発展',meaning:'下位文化、サブカルチャー',example:'The book explores youth subcultures.',ja:'その本は若者のサブカルチャーを探る。',memo:'sub-「下位の」＋ culture。'},
+{word:'superimpose',level:'発展',meaning:'重ね合わせる',example:'The artist superimposed two images.',ja:'その芸術家は二つの画像を重ね合わせた。',memo:'super-「上に」＋ impose。'},
+{word:'substandard',level:'発展',meaning:'標準以下の',example:'The product was judged substandard.',ja:'その製品は標準以下だと判断された。',memo:'sub-「下」＋ standard。'}]},
+{no:93,root:'inter / intra / trans',core:'あいだ・内側・越える',icon:'↔️',grasp:'inter は間、intra は内部、trans は越える・移す・変えるを表す。international, intranet, transform を並べると方向の違いが見える。',words:[
+{word:'international',level:'B1',meaning:'国際的な',example:'The school has an international program.',ja:'その学校には国際プログラムがある。',memo:'inter-「間」＋ national。'},
+{word:'interact',level:'B2',meaning:'相互作用する',example:'Students interacted with local people.',ja:'生徒たちは地元の人々と交流した。',memo:'inter-「間で」＋ act。'},
+{word:'internal',level:'B2',meaning:'内部の',example:'The issue is internal to the company.',ja:'その問題は会社内部のものだ。',memo:'internus 由来だが、「内部」方向で整理するとわかりやすい。'},
+{word:'interfere',level:'B2',meaning:'干渉する',example:'Parents should not interfere too much.',ja:'親はあまり干渉しすぎるべきではない。',memo:'inter-「間に」→「間に割り込んで妨げる」。'},
+{word:'intermediate',level:'B2',meaning:'中間の；中級',example:'This is an intermediate course.',ja:'これは中級コースである。',memo:'inter-「間」＋ medius 系。'},
+{word:'intranet',level:'B2',meaning:'イントラネット',example:'The files are stored on the intranet.',ja:'そのファイルはイントラネットに保存されている。',memo:'intra-「内部」＋ net。'},
+{word:'transform',level:'B2',meaning:'変形させる、変える',example:'The internet transformed communication.',ja:'インターネットは通信を変えた。',memo:'trans-「越えて・変えて」＋ form。'},
+{word:'translate',level:'B2',meaning:'翻訳する、移す',example:'She translated the poem into Japanese.',ja:'彼女はその詩を日本語に訳した。',memo:'trans-「越えて・移して」＋ lat「運ぶ」。'},
+{word:'transmit',level:'B2',meaning:'送る、伝達する',example:'The device transmits data quickly.',ja:'その装置はデータをすばやく送る。',memo:'trans-「越えて」＋ mit「送る」。'},
+{word:'intravenous',level:'C1+',meaning:'静脈内の',example:'The patient received intravenous fluids.',ja:'その患者は点滴を受けた。',memo:'intra-「内部」＋ venous。'},
+{word:'interdisciplinary',level:'発展',meaning:'学際的な',example:'The project is interdisciplinary.',ja:'その計画は学際的である。',memo:'inter-「分野と分野の間にまたがる」。'},
+{word:'intrauterine',level:'発展',meaning:'子宮内の',example:'The image showed intrauterine development.',ja:'その画像は子宮内発達を示していた。',memo:'intra-「内部」＋ uterine。'},
+{word:'transcontinental',level:'発展',meaning:'大陸横断の',example:'They planned a transcontinental trip.',ja:'彼らは大陸横断旅行を計画した。',memo:'trans-「越えて」＋ continental。'}]},
+{no:94,root:'con / com / col / cor',core:'一緒に・完全に',icon:'🧲',grasp:'con- 系は一緒に・共にを表し、後ろの音に合わせて com-, col-, cor- などに同化する。connect, collect, correspond, compress を並べると規則性が見える。',words:[
+{word:'connect',level:'B1',meaning:'つなぐ',example:'The bridge connects the two towns.',ja:'その橋は二つの町をつないでいる。',memo:'con-「共に」＋ nect「結ぶ」。'},
+{word:'combine',level:'B1',meaning:'結びつける、結合する',example:'They combined the two ideas.',ja:'彼らはその二つの考えを結びつけた。',memo:'com-「共に」＋ bind 系。'},
+{word:'collect',level:'B1',meaning:'集める',example:'She collects old stamps.',ja:'彼女は古い切手を集めている。',memo:'col-「共に」＋ lect「集める」。'},
+{word:'confirm',level:'B1',meaning:'確認する',example:'Please confirm your reservation.',ja:'予約を確認してください。',memo:'con-「完全に」＋ firm「確かな」。'},
+{word:'collaborate',level:'B2',meaning:'協力する',example:'The two schools collaborated on the project.',ja:'その二校はその企画で協力した。',memo:'col-「共に」＋ labor「働く」。'},
+{word:'correspond',level:'B2',meaning:'一致する、文通する',example:'The data correspond to the theory.',ja:'そのデータは理論と一致する。',memo:'cor-「共に」＋ respond「応じる」。'},
+{word:'compress',level:'B2',meaning:'圧縮する',example:'The file was compressed.',ja:'そのファイルは圧縮された。',memo:'com-「共に」＋ press「押す」。'},
+{word:'construct',level:'B2',meaning:'建設する、構成する',example:'They constructed a new lab.',ja:'彼らは新しい研究室を建設した。',memo:'con-「共に」＋ struct「積み上げる」。'},
+{word:'compose',level:'B2',meaning:'構成する、作曲する',example:'Water composes most of the human body.',ja:'水は人体の大部分を構成している。',memo:'com-「共に」＋ pose「置く」。'},
+{word:'community',level:'B2',meaning:'共同体、地域社会',example:'The school serves the local community.',ja:'その学校は地域社会に貢献している。',memo:'com-「共に」＋ unity 系「一つになる」。'},
+{word:'coherent',level:'B2',meaning:'首尾一貫した',example:'Her argument is coherent.',ja:'彼女の議論は首尾一貫している。',memo:'co-「共に」＋ here「くっつく」。'},
+{word:'collide',level:'B2',meaning:'衝突する',example:'Two ideas collided in the debate.',ja:'その討論では二つの考えが衝突した。',memo:'col-「共に」＋ lide「ぶつかる」。'},
+{word:'correlate',level:'B2',meaning:'相関する',example:'The two factors correlate strongly.',ja:'その二つの要因は強く相関する。',memo:'cor-「共に」＋ relate。'}]},
+{no:95,root:'dis / de',core:'離す・下げる・否定する',icon:'✂️',grasp:'dis は分離・否定・反対、de は下へ・離れて・取り除くを表す。disconnect, discover, decline, degrade を並べると方向の違いが見える。',words:[
+{word:'disconnect',level:'B1',meaning:'切断する、切り離す',example:'Please disconnect the cable.',ja:'ケーブルを外してください。',memo:'dis-「離して」＋ connect。'},
+{word:'disagree',level:'B1',meaning:'同意しない',example:'I disagree with that idea.',ja:'私はその考えに同意しない。',memo:'dis-「反対に・離れて」＋ agree。'},
+{word:'disappear',level:'B1',meaning:'消える',example:'The sun disappeared behind the clouds.',ja:'太陽は雲の後ろに隠れた。',memo:'dis-「離れて」＋ appear。'},
+{word:'discover',level:'B1',meaning:'発見する',example:'They discovered a new species.',ja:'彼らは新種を発見した。',memo:'dis-「取り除いて」＋ cover。'},
+{word:'disorder',level:'B1',meaning:'無秩序、障害',example:'The room was in disorder.',ja:'その部屋は散らかっていた。',memo:'dis-「秩序から外れる」＋ order。'},
+{word:'decline',level:'B2',meaning:'減少する；減少',example:'Birth rates continue to decline.',ja:'出生率は減少し続けている。',memo:'de-「下へ」＋ cline「傾く」。'},
+{word:'decrease',level:'B2',meaning:'減少する；減少',example:'Costs decreased last year.',ja:'費用は昨年減少した。',memo:'de-「下へ」＋ cresc/cres「成長する」。'},
+{word:'decompose',level:'B2',meaning:'分解する',example:'Leaves decompose naturally.',ja:'葉は自然に分解する。',memo:'de-「ばらして」＋ compose。'},
+{word:'deforestation',level:'B2',meaning:'森林破壊',example:'Deforestation threatens biodiversity.',ja:'森林破壊は生物多様性を脅かす。',memo:'de-「取り除く」＋ forest。'},
+{word:'degrade',level:'B2',meaning:'劣化させる、格下げする',example:'Pollution degrades water quality.',ja:'汚染は水質を悪化させる。',memo:'de-「下へ」＋ grade。'},
+{word:'disrupt',level:'C1+',meaning:'混乱させる',example:'The strike disrupted transport.',ja:'そのストライキは交通を混乱させた。',memo:'dis-「ばらばらに」＋ rupt「壊す」。'},
+{word:'detoxify',level:'発展',meaning:'解毒する',example:'The body detoxifies naturally.',ja:'体は自然に解毒する。',memo:'de-「取り除く」＋ tox「毒」。'},
+{word:'dislocate',level:'発展',meaning:'脱臼させる、位置をずらす',example:'He dislocated his shoulder.',ja:'彼は肩を脱臼した。',memo:'dis-「離れて」＋ locate。'},
+{word:'devalue',level:'発展',meaning:'価値を下げる',example:'The reform devalued the currency.',ja:'その改革は通貨の価値を下げた。',memo:'de-「下へ」＋ value。'}]},
+{no:96,root:'re',core:'戻る・再び',icon:'🔁',grasp:'re は単なる再びだけでなく、元へ戻す、反応して返す、見直すという方向性をもつ。return, review, reform, react を比べると働きの幅がわかる。',words:[
+{word:'return',level:'B1',meaning:'戻る；返却',example:'He returned home late.',ja:'彼は遅く帰宅した。',memo:'re-「戻って」＋ turn。'},
+{word:'review',level:'B1',meaning:'復習；見直す',example:'Please review the chapter.',ja:'その章を復習してください。',memo:'re-「再び」＋ view。'},
+{word:'rewrite',level:'B1',meaning:'書き直す',example:'She rewrote the essay.',ja:'彼女はその小論文を書き直した。',memo:'re-「再び」＋ write。'},
+{word:'rebuild',level:'B1',meaning:'再建する',example:'The town rebuilt the bridge.',ja:'その町は橋を再建した。',memo:'re-「再び」＋ build。'},
+{word:'recover',level:'B1',meaning:'回復する、取り戻す',example:'He recovered from the illness.',ja:'彼はその病気から回復した。',memo:'「再び手中に収める」が原義。'},
+{word:'reform',level:'B2',meaning:'改革する；改革',example:'The law needs to be reformed.',ja:'その法律は改革される必要がある。',memo:'re-「再び」＋ form。'},
+{word:'revise',level:'B2',meaning:'修正する、復習する',example:'She revised her opinion.',ja:'彼女は自分の意見を修正した。',memo:'re-「再び」＋ vise「見る」。'},
+{word:'recycle',level:'B2',meaning:'再利用する',example:'We recycle paper at school.',ja:'学校で紙を再利用している。',memo:'re-「再び」＋ cycle。'},
+{word:'react',level:'B2',meaning:'反応する',example:'How did she react?',ja:'彼女はどう反応したのですか。',memo:'re-「返して」＋ act。'},
+{word:'reproduce',level:'B2',meaning:'再現する、繁殖する',example:'The machine reproduces sound clearly.',ja:'その機械は音を明瞭に再現する。',memo:'re-「再び」＋ produce。'},
+{word:'rehabilitate',level:'C1+',meaning:'回復させる、更生させる',example:'The program helps rehabilitate patients.',ja:'その計画は患者の回復を助ける。',memo:'re-「元へ」＋ habilitate。'},
+{word:'reassess',level:'発展',meaning:'再評価する',example:'We need to reassess the risks.',ja:'私たちはそのリスクを再評価する必要がある。',memo:'re-「再び」＋ assess。'},
+{word:'reallocate',level:'発展',meaning:'再配分する',example:'The budget was reallocated.',ja:'予算は再配分された。',memo:'re-「再び」＋ allocate。'},
+{word:'retrospect',level:'発展',meaning:'回顧',example:'In retrospect, the decision was wise.',ja:'振り返ってみると、その決定は賢明だった。',memo:'retro-「後ろへ」＋ spect「見る」。関連参照語。'}]},
+{no:97,root:'ex / e / extra',core:'外へ・外側・範囲外',icon:'🚪',grasp:'ex は外へ、e はその変化形、extra は外側・範囲外・特別にを表す。export, extract, exclude, extraordinary を並べると核が見えやすい。',words:[
+{word:'export',level:'B1',meaning:'輸出する；輸出',example:'The country exports rice.',ja:'その国は米を輸出する。',memo:'ex-「外へ」＋ port「運ぶ」。'},
+{word:'extend',level:'B1',meaning:'広げる、延長する',example:'They extended the road.',ja:'彼らはその道路を延長した。',memo:'ex-「外へ」＋ tend「伸ばす」。'},
+{word:'escape',level:'B1',meaning:'逃げる；逃走',example:'The prisoner escaped.',ja:'その囚人は逃げた。',memo:'e-/ex-「外へ」→「外へ抜け出す」。'},
+{word:'extract',level:'B2',meaning:'取り出す；抜粋',example:'The dentist extracted the tooth.',ja:'歯科医はその歯を抜いた。',memo:'ex-「外へ」＋ tract「引く」。'},
+{word:'expose',level:'B2',meaning:'さらす、暴露する',example:'The report exposed the problem.',ja:'その報告書は問題を明るみに出した。',memo:'ex-「外へ」＋ pose「置く」。'},
+{word:'exclude',level:'B2',meaning:'排除する',example:'The rule excludes some students.',ja:'その規則は一部の生徒を除外する。',memo:'ex-「外へ」＋ clude「閉じる」。'},
+{word:'emit',level:'B2',meaning:'放出する',example:'The factory emits smoke.',ja:'その工場は煙を放出する。',memo:'e-/ex-「外へ」＋ mit「送る」。'},
+{word:'eject',level:'B2',meaning:'放り出す、排出する',example:'The pilot ejected safely.',ja:'その操縦士は安全に脱出した。',memo:'e-/ex-「外へ」＋ ject「投げる」。'},
+{word:'extraordinary',level:'C1+',meaning:'並外れた、異常な',example:'She showed extraordinary courage.',ja:'彼女は並外れた勇気を示した。',memo:'extra-「範囲外」＋ ordinary。'},
+{word:'extraterrestrial',level:'C1+',meaning:'地球外の；地球外生命体',example:'The novel imagines extraterrestrial life.',ja:'その小説は地球外生命を描いている。',memo:'extra-「外」＋ terrestrial。'},
+{word:'expel',level:'発展',meaning:'追い出す、排出する',example:'He was expelled from school.',ja:'彼は学校を退学になった。',memo:'ex-「外へ」＋ pel「押す」。'},
+{word:'excavate',level:'発展',meaning:'掘り出す、発掘する',example:'The site was excavated carefully.',ja:'その遺跡は注意深く発掘された。',memo:'ex-「外へ」＋ cav「穴」。'},
+{word:'extractive',level:'発展',meaning:'採取的な',example:'The region depends on extractive industries.',ja:'その地域は採取産業に依存している。',memo:'extract に基づく形容詞。'}]},
+{no:98,root:'in / im / il / ir / un / non',core:'否定の作り方',icon:'🚫',grasp:'in- 系はラテン語系語彙につきやすく、un- は英語本来語にも広くつく。non- は「非・無・該当しない」という分類的な否定に使われやすい。',words:[
+{word:'incorrect',level:'B1',meaning:'正しくない',example:'Your answer is incorrect.',ja:'あなたの答えは正しくない。',memo:'in-「否定」＋ correct。'},
+{word:'impossible',level:'B1',meaning:'不可能な',example:'The task seemed impossible.',ja:'その課題は不可能に思えた。',memo:'in- の同化形 im- ＋ possible。'},
+{word:'illegal',level:'B1',meaning:'違法の',example:'It is illegal to park here.',ja:'ここに駐車するのは違法だ。',memo:'in- の同化形 il- ＋ legal。'},
+{word:'irregular',level:'B1',meaning:'不規則な',example:'His heartbeat was irregular.',ja:'彼の心拍は不規則だった。',memo:'in- の同化形 ir- ＋ regular。'},
+{word:'unfair',level:'B1',meaning:'不公平な',example:'That decision was unfair.',ja:'その決定は不公平だった。',memo:'un-「否定」＋ fair。'},
+{word:'unknown',level:'B2',meaning:'未知の；未知のもの',example:'The cause remains unknown.',ja:'原因は依然として不明である。',memo:'un-「否定」＋ known。'},
+{word:'invisible',level:'B2',meaning:'見えない',example:'The object became invisible.',ja:'その物体は見えなくなった。',memo:'in-「否定」＋ visible。'},
+{word:'nonviolent',level:'B2',meaning:'非暴力の',example:'They adopted a nonviolent approach.',ja:'彼らは非暴力的な方法を採用した。',memo:'non-「非」＋ violent。'},
+{word:'nonsense',level:'B2',meaning:'ばかげたこと、無意味',example:'What he said was nonsense.',ja:'彼の言ったことはばかげていた。',memo:'non-「ない」＋ sense。'},
+{word:'nonverbal',level:'B2',meaning:'非言語の',example:'We studied nonverbal communication.',ja:'私たちは非言語コミュニケーションを学んだ。',memo:'non-「非」＋ verbal。'},
+{word:'irreversible',level:'C1+',meaning:'元に戻せない',example:'The damage was irreversible.',ja:'その損害は元に戻せなかった。',memo:'ir-「否定」＋ reversible。'},
+{word:'incompatible',level:'発展',meaning:'両立しない',example:'The two systems are incompatible.',ja:'その二つのシステムは両立しない。',memo:'in-「否定」＋ compatible。'},
+{word:'nonprofit',level:'発展',meaning:'非営利の；非営利団体',example:'She works for a nonprofit organization.',ja:'彼女は非営利団体で働いている。',memo:'non-「非」＋ profit。'},
+{word:'unprecedented',level:'発展',meaning:'前例のない',example:'The event was unprecedented.',ja:'その出来事は前例がなかった。',memo:'un-「否定」＋ precedent。'}]},
+{no:99,root:'in / en / em / ob / op',core:'中へ・〜にする・向かって',icon:'🎯',grasp:'ここでは否定ではない in- を扱う。in は中へ、en/em は〜にする・中に入れる、ob/op は向かって・前に置くを表す。include, inject, enable, observe, oppose を比べると方向の違いが見える。',words:[
+{word:'include',level:'B1',meaning:'含む',example:'The price includes tax.',ja:'その値段には税が含まれる。',memo:'in-「中へ」＋ clude「閉じる」→「中に入れて閉じる」。'},
+{word:'encourage',level:'B1',meaning:'励ます',example:'Teachers should encourage questions.',ja:'教師は質問を励ますべきだ。',memo:'en-「〜にする」＋ courage。'},
+{word:'enable',level:'B1',meaning:'可能にする',example:'New tools enable faster work.',ja:'新しい道具はより速い作業を可能にする。',memo:'en-「〜にする」＋ able。'},
+{word:'embody',level:'B1',meaning:'体現する',example:'The plan embodies their values.',ja:'その計画は彼らの価値観を体現している。',memo:'em-「中に」＋ body。'},
+{word:'inject',level:'B2',meaning:'注入する',example:'The nurse injected the medicine.',ja:'看護師は薬を注射した。',memo:'in-「中へ」＋ ject「投げる」。'},
+{word:'inspire',level:'B2',meaning:'鼓舞する、着想を与える',example:'Her speech inspired the students.',ja:'彼女のスピーチは生徒たちを鼓舞した。',memo:'in-「中へ」＋ spire「息を吹き込む」。'},
+{word:'import',level:'B2',meaning:'輸入する；輸入',example:'The country imports oil.',ja:'その国は石油を輸入する。',memo:'im-「中へ」＋ port「運ぶ」。'},
+{word:'impose',level:'B2',meaning:'課す、押しつける',example:'The rule imposed new costs.',ja:'その規則は新たな費用を課した。',memo:'impose は「上に・前に置く」方向で理解するのがよい。'},
+{word:'observe',level:'B2',meaning:'観察する、守る',example:'We observed the bird carefully.',ja:'私たちはその鳥を注意深く観察した。',memo:'ob-「向かって」＋ serve 系。'},
+{word:'oppose',level:'B2',meaning:'反対する',example:'Many people opposed the plan.',ja:'多くの人がその計画に反対した。',memo:'op-「向かい合って」＋ pose。'},
+{word:'obstruct',level:'B2',meaning:'妨げる',example:'The fallen tree obstructed the road.',ja:'倒木が道路をふさいだ。',memo:'ob-「前に」＋ struct「積み上げる」。'},
+{word:'obligation',level:'B2',meaning:'義務',example:'We have an obligation to help.',ja:'私たちには助ける義務がある。',memo:'ob-「向かって」＋ lig「しばる」。'},
+{word:'embed',level:'発展',meaning:'埋め込む',example:'The chip is embedded in the card.',ja:'そのチップはカードに埋め込まれている。',memo:'em-「中へ」＋ bed「置く」。'},
+{word:'invoke',level:'発展',meaning:'呼び起こす、援用する',example:'The lawyer invoked an old law.',ja:'その弁護士は古い法律を援用した。',memo:'in-「中へ」＋ voke「呼ぶ」。'}]},
+{no:100,root:'suffixes',core:'語尾で品詞と意味を読む',icon:'🔤',grasp:'接尾辞は一つずつ細かく覚えるより、「品詞変化と意味変化を読む道具」としてまとめて押さえる方が実戦的である。-tion / -ment / -ity は名詞化、-ive / -ous / -ful / -less は形容詞化、-ize / -fy は動詞化、-ly は副詞化の中心。',words:[
+{word:'creation',level:'B1',meaning:'創造、創作物',example:'The painting is his own creation.',ja:'その絵は彼自身の創作である。',memo:'create ＋ -tion → 「作ること／作られたもの」。'},
+{word:'development',level:'B1',meaning:'発達、発展',example:'The project supports child development.',ja:'その計画は子どもの発達を支援する。',memo:'develop ＋ -ment → 「発達した状態や結果」。'},
+{word:'ability',level:'B1',meaning:'能力',example:'She has the ability to lead.',ja:'彼女には導く能力がある。',memo:'able ＋ -ity → 「できるという性質」。'},
+{word:'useful',level:'B1',meaning:'役に立つ',example:'This app is useful.',ja:'このアプリは役に立つ。',memo:'use ＋ -ful → 「役立ちを備えた」。'},
+{word:'active',level:'B1',meaning:'活動的な',example:'He is active in class discussions.',ja:'彼は授業の議論で積極的だ。',memo:'act ＋ -ive → 「行動する性質をもつ」。'},
+{word:'decision',level:'B2',meaning:'決定',example:'It was a difficult decision.',ja:'それは難しい決定だった。',memo:'decide ＋ -sion。'},
+{word:'reality',level:'B2',meaning:'現実',example:'We must face reality.',ja:'私たちは現実に向き合わなければならない。',memo:'real ＋ -ity。'},
+{word:'useless',level:'B2',meaning:'役に立たない',example:'The old machine was useless.',ja:'その古い機械は役に立たなかった。',memo:'use ＋ -less → 「役立ちがない」。'},
+{word:'curious',level:'B2',meaning:'好奇心の強い',example:'Children are curious by nature.',ja:'子どもは生まれつき好奇心が強い。',memo:'cura 系に由来し、「関心を強く向ける性質」。'},
+{word:'organize',level:'B2',meaning:'組織する',example:'She organized the event.',ja:'彼女はその行事を企画運営した。',memo:'organ ＋ -ize → 「構造を与える」。'},
+{word:'readable',level:'B2',meaning:'読みやすい',example:'The book is clear and readable.',ja:'その本は明快で読みやすい。',memo:'read ＋ -able → 「読むことができる」。'},
+{word:'academic',level:'B2',meaning:'学問の、学術的な',example:'The paper is highly academic.',ja:'その論文は非常に学術的だ。',memo:'academy ＋ -ic。'},
+{word:'logically',level:'B2',meaning:'論理的に',example:'Please explain it logically.',ja:'それを論理的に説明してください。',memo:'logical ＋ -ly。'},
+{word:'simplify',level:'B2',meaning:'単純化する',example:'We should simplify the process.',ja:'私たちはその手続きを単純化すべきだ。',memo:'simple ＋ -fy → 「単純にする」。'},
+{word:'responsibility',level:'B2',meaning:'責任',example:'Leadership requires responsibility.',ja:'リーダーシップには責任が必要だ。',memo:'responsible ＋ -ity。'},
+{word:'productive',level:'B2',meaning:'生産的な',example:'The meeting was productive.',ja:'その会議は生産的だった。',memo:'produce ＋ -ive。'},
+{word:'accessible',level:'B2',meaning:'利用しやすい、近づきやすい',example:'The website is accessible to everyone.',ja:'そのウェブサイトは誰にでも利用しやすい。',memo:'access ＋ -ible → 「近づくことができる」。'}]}
+];
+let mode='map',current=0,flashIndex=0,flashFront=true,quiz=null,quizType='rootMeaning';
+let state=JSON.parse(localStorage.getItem('sharkEtymologyState100')||'{"points":0,"correct":0,"total":0,"review":{},"learnedRoots":[],"learnedWords":[],"lastDate":"","streak":0,"today":0}');
+function save(){localStorage.setItem('sharkEtymologyState100',JSON.stringify(state))}
+function allWords(){return roots.flatMap(r=>r.words.map(w=>({...w,root:r.root,no:r.no,core:r.core,icon:r.icon})))}
+function coach(msg){document.getElementById('coachMsg').textContent=msg}
+function markToday(){const today=new Date().toDateString();if(state.lastDate!==today){const y=new Date(Date.now()-86400000).toDateString();state.streak=state.lastDate===y?state.streak+1:1;state.today=0;state.lastDate=today;save();}} markToday();
+function esc(s){return String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function rootFilter(){const q=(document.getElementById('rootSearch')?.value||'').trim().toLowerCase();if(!q)return roots;return roots.filter(r=>r.root.toLowerCase().includes(q)||r.core.toLowerCase().includes(q)||r.words.some(w=>w.word.toLowerCase().includes(q)||w.meaning.includes(q)))}
+function renderRootButtons(){const filtered=rootFilter();document.getElementById('rootButtons').innerHTML=filtered.map(r=>{const i=roots.findIndex(x=>x.no===r.no);return `<button onclick="current=${i};render()" class="${i===current?'active':''}">No.${r.no} ${r.root}<br><span class="small">${r.core}</span></button>`}).join('')+`<div class="note" style="margin-top:12px"><b>収録範囲</b><br>No.91〜100 を実装済み。検索にも対応しています。</div>`}
+function setMode(m,el){mode=m;document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');render()}
+function render(){renderRootButtons();if(mode==='map')renderMap();if(mode==='flash')renderFlash();if(mode==='quiz')renderQuiz();if(mode==='review')renderReview();if(mode==='progress')renderProgress()}
+function renderMap(){const r=roots[current];state.learnedRoots=[...new Set([...state.learnedRoots,r.no])];save();const reps=r.words.slice(0,8).map(w=>`<span class="badge">${esc(w.word)}</span>`).join(' ');const cards=r.words.map(w=>`<div class="word"><b>${esc(w.word)}</b> <span class="badge">${esc(w.level)}</span><div style="margin-top:6px">意味：${esc(w.meaning)}</div><div class="small" style="margin-top:6px">語源で理解：${esc(w.memo)}</div></div>`).join('');document.getElementById('app').innerHTML=`<h2>No.${r.no} ${esc(r.root)}</h2><p><span class="badge">Core Image</span> ${esc(r.core)}</p><div class="illus-wrap"><div class="illus"><div class="big">${r.icon}</div><div class="label">${esc(r.core)}</div><div class="small">方向・否定・語尾の役割を見抜く回です。</div></div><div class="coremap"><div class="center">${esc(r.root)}</div><div>🧠 ${esc(r.core)}</div><div class="flow">代表語：${reps}<br><br>未知語を見たら「接頭辞 → 語根 → 接尾辞」の順で分解すると推測しやすくなります。</div></div></div><h3>この語源のつかみ方</h3><p>${esc(r.grasp)}</p><h3>収録語</h3><div class="word-list">${cards}</div>`;coach(`No.${r.no} は「${r.core}」が核。語形成の向きを見抜こう！`)}
+function renderFlash(){const words=allWords();const w=words[flashIndex%words.length];const inner=flashFront?`<div><div class="front">${esc(w.word)}</div><p>${esc(w.root)} / ${esc(w.level)}</p><p class="small">クリックで裏面へ</p></div>`:`<div class="back"><b>${esc(w.word)}</b> <span class="badge">${esc(w.level)}</span><br>意味：${esc(w.meaning)}<br>例文：${esc(w.example)}<br>和訳：${esc(w.ja)}<br>語源で理解：${esc(w.memo)}<br><span class="small">もう一度クリックで表面へ</span></div>`;document.getElementById('app').innerHTML=`<h2>フラッシュカード</h2><div class="flash card" onclick="flipFlash()">${inner}</div><div class="subnav"><button onclick="speakWord()">🔊 単語</button><button onclick="speakExample()">🔊 例文</button><button onclick="prevFlash()">前へ</button><button onclick="nextFlash()">次へ</button></div><div class="note">クリックするたびに表裏が切り替わります。第5分冊は語形成全体を整理する回なので、接頭辞や接尾辞まで声に出して確認すると効果的です。</div>`;state.learnedWords=[...new Set([...state.learnedWords,w.word])];save();coach('語を一つ覚えるだけでなく、どの接頭辞・接尾辞が意味を動かしているかまで言えるようにしよう。')}
+function flipFlash(){flashFront=!flashFront;renderFlash()} function nextFlash(){flashIndex=(flashIndex+1)%allWords().length;flashFront=true;renderFlash()} function prevFlash(){flashIndex=(flashIndex-1+allWords().length)%allWords().length;flashFront=true;renderFlash()}
+function speak(text){if(!('speechSynthesis' in window)){alert('このブラウザは音声読み上げに未対応です。');return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function currentFlashWord(){return allWords()[flashIndex%allWords().length]} function speakWord(){speak(currentFlashWord().word)} function speakExample(){speak(currentFlashWord().example)}
+function randomChoice(arr){return arr[Math.floor(Math.random()*arr.length)]} function shuffle(arr){return [...arr].sort(()=>Math.random()-0.5)} function pickWords(n,excludeWord){return allWords().filter(w=>w.word!==excludeWord).sort(()=>Math.random()-0.5).slice(0,n)}
+function wordForms(word){const base=word.split(' ')[0];const forms=new Set([base,base.toLowerCase(),base+'s',base+'es',base+'ed',base+'ing']);if(base.endsWith('y')){forms.add(base.slice(0,-1)+'ies');forms.add(base.slice(0,-1)+'ied')}if(base.endsWith('e')){forms.add(base.slice(0,-1)+'ing');forms.add(base+'d')}return [...forms]}
+function makeBlankSentence(example,word){let out=example;for(const f of wordForms(word)){const rx=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');if(rx.test(out))return out.replace(rx,'(      )')}return example+' 〔正しい語を選ぶ〕'}
+function setQuizType(type){quizType=type;renderQuiz()}
+function makeQuiz(){if(quizType==='rootMeaning'){const r=randomChoice(roots);const opts=shuffle([r.core,...roots.filter(x=>x.root!==r.root).sort(()=>Math.random()-0.5).slice(0,3).map(x=>x.core)]);quiz={q:`語源 ${r.root} のコアイメージとして最も近いものは？`,ans:r.core,hint:r.grasp,opts,tag:r.root};return}if(quizType==='wordMeaning'){const w=randomChoice(allWords());const opts=shuffle([w.meaning,...pickWords(3,w.word).map(x=>x.meaning)]);quiz={q:`${w.word} の意味は？`,ans:w.meaning,hint:w.memo,opts,tag:w.word};return}if(quizType==='sentence'){const w=randomChoice(allWords().filter(x=>x.example&&x.example.length>8));const sentence=makeBlankSentence(w.example,w.word);const opts=shuffle([w.word,...pickWords(3,w.word).map(x=>x.word)]);quiz={q:sentence,ans:w.word,hint:w.memo,opts,tag:w.word}}}
+function renderQuiz(){makeQuiz();document.getElementById('app').innerHTML=`<h2>復習テスト</h2><div class="subnav"><button onclick="setQuizType('rootMeaning')" class="${quizType==='rootMeaning'?'active':''}">語源の意味4択</button><button onclick="setQuizType('wordMeaning')" class="${quizType==='wordMeaning'?'active':''}">単語の意味4択</button><button onclick="setQuizType('sentence')" class="${quizType==='sentence'?'active':''}">英文空所4択</button></div><div class="quizbox"><p><span class="badge">復習範囲</span> No.91〜100</p><p>${esc(quiz.q)}</p><div class="options">${quiz.opts.map(o=>`<button class="option" onclick="answerQuiz(this,'${String(o).replace(/'/g,"\\'")}')">${esc(o)}</button>`).join('')}</div><p class="small">今日の目標：10問 / あと ${Math.max(0,10-state.today)} 問</p></div>`;coach('第5分冊は未知語推測の精度を上げる仕上げ編。接頭辞の向きと接尾辞の品詞を同時に見よう。')}
+function answerQuiz(btn,choice){state.total++;state.today++;if(choice===quiz.ans){state.correct++;state.points+=10;btn.classList.add('correct');coach('正解！語形成の見抜き方がかなり育っているね。+10ポイント！');document.getElementById('app').classList.add('confetti')}else{btn.classList.add('wrong');state.points+=2;coach(`惜しい！ヒント：${quiz.hint}`)}state.review[quiz.tag]=Math.max(0,(state.review[quiz.tag]||0)+(choice===quiz.ans?-1:2));save();setTimeout(()=>{document.getElementById('app').classList.remove('confetti');renderQuiz()},1200)}
+function renderReview(){const words=allWords().sort((a,b)=>(state.review[b.word]||0)-(state.review[a.word]||0));const w=words[0];document.getElementById('app').innerHTML=`<h2>復習管理</h2><p class="small">忘れた単語ほど上に出やすくしています。localStorage に簡易保存しています。</p><div class="word"><h3>${esc(w.word)} <span class="badge">${esc(w.level)}</span></h3><p>意味：${esc(w.meaning)}</p><p>例文：${esc(w.example)}</p><p>和訳：${esc(w.ja)}</p><p>語源で理解：${esc(w.memo)}</p></div><div class="subnav"><button onclick="rate('${String(w.word).replace(/'/g,"\\'")}',-1)">覚えた</button><button onclick="rate('${String(w.word).replace(/'/g,"\\'")}',1)">あいまい</button><button onclick="rate('${String(w.word).replace(/'/g,"\\'")}',3)">忘れた</button></div>`;coach('苦手語は「どの接頭辞か」「どの接尾辞か」まで分けて復習すると定着しやすいよ。')}
+function rate(word,delta){state.review[word]=Math.max(0,(state.review[word]||0)+delta);state.points+=delta<0?6:2;save();renderReview()}
+function renderProgress(){const weak=Object.entries(state.review).sort((a,b)=>b[1]-a[1]).slice(0,8);const rate=state.total?Math.round(state.correct/state.total*100):0;const wordCount=allWords().length;let title=state.points>1200?'未知語推測マスター':state.points>700?'語形成ハンター':state.points>300?'接頭辞チャレンジャー':'たまごシャーク';const rootPct=Math.round((state.learnedRoots.length/roots.length)*100);const wordPct=Math.round((state.learnedWords.length/wordCount)*100);document.getElementById('app').innerHTML=`<h2>進捗確認</h2><div class="stats"><div class="stat"><b>${state.learnedRoots.length}</b><br>学習済み語源</div><div class="stat"><b>${state.learnedWords.length}</b><br>確認済み単語</div><div class="stat"><b>${rate}%</b><br>正答率</div><div class="stat"><b>${state.streak}</b><br>連続学習日数</div><div class="stat"><b>${state.points}</b><br>学習ポイント</div></div><h3>語源進捗</h3><div class="progressbar"><span style="width:${rootPct}%"></span></div><p class="small">${state.learnedRoots.length} / ${roots.length} 語源</p><h3>単語進捗</h3><div class="progressbar"><span style="width:${wordPct}%"></span></div><p class="small">${state.learnedWords.length} / ${wordCount} 語</p><h3>サメの称号：${title}</h3><h3>達成バッジ</h3><p>${state.points>=100?'🏅 100pt達成 ':''}${state.today>=10?'🎯 今日の目標達成 ':''}${state.streak>=3?'🔥 3日連続 ':''}${state.learnedRoots.length>=5?'📚 5語源達成 ':''}${state.learnedRoots.length>=10?'🧭 第5分冊コンプリート ':''}</p><h3>苦手項目</h3><p>${weak.length?weak.map(x=>`${x[0]}（${x[1]}）`).join(' / '):'まだありません'}</p><div class="note" style="margin-top:12px">この完成版は No.91〜100 を搭載しています。第5分冊は語形成・未知語推測編で、接頭辞・接尾辞の整理を一気に統合できます。</div>`;coach('第5分冊では、接頭辞と接尾辞が見えれば初見語の推測精度が一段上がるよ！')}
+render();
+</script>
+</body>
+</html>
